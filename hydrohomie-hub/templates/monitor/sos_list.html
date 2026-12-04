@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Help requests - HydroHomie{% endblock %}
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+  <h1 class="h4 mb-0">Help requests (SOS)</h1>
+  <div class="d-flex align-items-center gap-2">
+    <button type="button" id="sound-toggle" class="btn btn-outline-secondary btn-sm">Sound off</button>
+    <small class="text-body-secondary" id="updated">Loading...</small>
+  </div>
+</div>
+<div id="connection-error" class="alert alert-warning d-none" role="alert">
+  Cannot reach the server or you were signed out. Showing the last known requests. Retrying...
+</div>
+<div id="sos-list" data-url="{% url 'sos-data' %}"
+     data-status-url="{% url 'sos-status' 0 %}" data-csrf="{{ csrf_token }}"></div>
+<p id="empty" class="text-body-secondary d-none">No open help requests.</p>
+{% endblock %}
+{% block scripts %}
+<script src="{% static 'js/sos.js' %}"></script>
+{% endblock %}

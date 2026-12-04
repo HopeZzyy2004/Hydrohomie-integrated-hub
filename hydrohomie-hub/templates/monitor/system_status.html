@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}System status - HydroHomie{% endblock %}
+{% block content %}
+<h1 class="h4 mb-3">System status</h1>
+<div class="row g-3">
+  <div class="col-md-6"><div class="card shadow-sm h-100"><div class="card-body">
+    <h2 class="h6">Hub</h2>
+    <dl class="row mb-0 small">
+      <dt class="col-6">Database</dt><dd class="col-6">{{ db_engine }}</dd>
+      <dt class="col-6">Data folder</dt><dd class="col-6 text-break">{{ data_dir }}</dd>
+      <dt class="col-6">HTTPS-only profile</dt>
+      <dd class="col-6">{% if https_profile %}On{% else %}Off (local desktop){% endif %}</dd>
+      <dt class="col-6">Failed sign-in records</dt><dd class="col-6">{{ failed_logins }}</dd>
+    </dl>
+  </div></div></div>
+  <div class="col-md-6"><div class="card shadow-sm h-100"><div class="card-body">
+    <h2 class="h6">Sensors</h2>
+    <dl class="row mb-0 small">
+      <dt class="col-6">Nodes online</dt><dd class="col-6">{{ nodes_online }} of {{ nodes_total }}</dd>
+      <dt class="col-6">Active alerts</dt><dd class="col-6">{{ active_alerts }}</dd>
+    </dl>
+  </div></div></div>
+  <div class="col-md-6"><div class="card shadow-sm h-100"><div class="card-body">
+    <h2 class="h6">SMS</h2>
+    <dl class="row mb-0 small">
+      <dt class="col-6">Sending</dt><dd class="col-6">{% if sms_enabled %}On{% else %}Off{% endif %}</dd>
+      <dt class="col-6">Twilio keys</dt><dd class="col-6">{% if sms_configured %}Configured{% else %}Missing{% endif %}</dd>
+    </dl>
+  </div></div></div>
+  <div class="col-md-6"><div class="card shadow-sm h-100"><div class="card-body">
+    <h2 class="h6">Public site</h2>
+    <dl class="row mb-0 small">
+      <dt class="col-6">Configuration</dt>
+      <dd class="col-6">{% if publish_problem %}<span class="text-danger">{{ publish_problem }}</span>{% else %}OK{% endif %}</dd>
+      <dt class="col-6">Last success</dt>
+      <dd class="col-6">{% if publish_status.last_success_at %}{{ publish_status.last_success_at|timesince }} ago{% else %}Never{% endif %}</dd>
+      <dt class="col-6">Failures in a row</dt><dd class="col-6">{{ publish_status.failures_in_a_row }}</dd>
+    </dl>
+  </div></div></div>
+</div>
+{% endblock %}

@@ -1,0 +1,70 @@
+{% load static %}<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>{% block title %}HydroHomie{% endblock %}</title>
+  <link href="{% static 'vendor/bootstrap/bootstrap.min.css' %}" rel="stylesheet">
+  <link href="{% static 'css/hydrohomie.css' %}" rel="stylesheet">
+</head>
+<body class="{% if user.is_authenticated %}app{% else %}auth{% endif %}">
+<div class="{% if user.is_authenticated %}app-shell{% else %}auth-shell{% endif %}">
+{% if user.is_authenticated %}
+{% with current=request.resolver_match.url_name %}
+  <aside class="sidebar">
+    <div class="sidebar-head">
+      <a class="brand" href="{% url 'dashboard' %}"><span class="brand-mark"></span>HydroHomie</a>
+      <button class="navbar-toggler d-md-none" type="button" data-bs-toggle="collapse"
+              data-bs-target="#mainNav" aria-controls="mainNav"
+              aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+    </div>
+    <div class="collapse d-md-flex flex-column flex-grow-1" id="mainNav">
+      <nav class="side-nav">
+        <a class="side-link {% if current == 'dashboard' %}active{% endif %}" href="{% url 'dashboard' %}">Monitoring</a>
+        {% if is_operator %}
+        <div class="side-label">Operations</div>
+        <a class="side-link {% if current == 'sos' %}active{% endif %}" href="{% url 'sos' %}">Help requests</a>
+        <a class="side-link {% if current == 'thresholds' %}active{% endif %}" href="{% url 'thresholds' %}">Thresholds</a>
+        <a class="side-link {% if current == 'announcements' %}active{% endif %}" href="{% url 'announcements' %}">Announcements</a>
+        <a class="side-link {% if current == 'centers' or current == 'center-add' or current == 'center-edit' %}active{% endif %}" href="{% url 'centers' %}">Evac centers</a>
+        <a class="side-link {% if current == 'residents' %}active{% endif %}" href="{% url 'residents' %}">Residents</a>
+        <a class="side-link {% if current == 'sms-log' %}active{% endif %}" href="{% url 'sms-log' %}">SMS Log</a>
+        <a class="side-link {% if current == 'public-site' %}active{% endif %}" href="{% url 'public-site' %}">Public site</a>
+        <a class="side-link {% if current == 'nodes' or current == 'node-add' or current == 'node-edit' %}active{% endif %}" href="{% url 'nodes' %}">Nodes</a>
+        {% endif %}
+        {% if is_admin %}
+        <div class="side-label">Administration</div>
+        <a class="side-link {% if current == 'system-status' %}active{% endif %}" href="{% url 'system-status' %}">System</a>
+        <a class="side-link {% if current == 'control-settings' %}active{% endif %}" href="{% url 'control-settings' %}">Settings</a>
+        <a class="side-link {% if current == 'users' %}active{% endif %}" href="{% url 'users' %}">Users</a>
+        <a class="side-link {% if current == 'audit-log' %}active{% endif %}" href="{% url 'audit-log' %}">Audit</a>
+        {% endif %}
+      </nav>
+      <form method="post" action="{% url 'logout' %}" class="side-user">
+        {% csrf_token %}
+        <span class="side-username">{{ user.username }}</span>
+        <button type="submit" class="btn btn-sm btn-outline-light">Log out</button>
+      </form>
+    </div>
+  </aside>
+{% endwith %}
+{% endif %}
+  <main class="{% if user.is_authenticated %}app-main{% else %}auth-main{% endif %}">
+    <div class="{% if user.is_authenticated %}app-content{% else %}auth-content{% endif %}">
+      {% for message in messages %}
+        <div class="alert alert-{{ message.tags|default:'success' }} alert-dismissible fade show" role="alert">
+          {{ message }}
+          <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+      {% endfor %}
+      {% block content %}{% endblock %}
+    </div>
+  </main>
+</div>
+<script src="{% static 'vendor/bootstrap/bootstrap.bundle.min.js' %}"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>
