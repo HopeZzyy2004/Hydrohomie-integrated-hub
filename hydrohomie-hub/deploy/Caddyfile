@@ -1,0 +1,14 @@
+# Replace hydro.example.org with your real domain (its DNS A record must point to this server).
+# Caddy gets and renews the HTTPS certificate by itself.
+hydro.example.org {
+    encode gzip
+    header {
+        X-Robots-Tag "noindex, nofollow"
+        -Server
+    }
+    # Optional: let only your team's IPs reach the staff pages. Uncomment and edit.
+    # @staff path /dashboard* /admin* /accounts* /setup*
+    # @blocked not remote_ip 203.0.113.10
+    # respond @staff @blocked "Not found" 404
+    reverse_proxy 127.0.0.1:8000
+}

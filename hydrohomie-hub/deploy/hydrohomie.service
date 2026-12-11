@@ -1,0 +1,17 @@
+[Unit]
+Description=HydroHomie hub
+After=network.target
+
+[Service]
+User=hydrohomie
+WorkingDirectory=/opt/hydrohomie/hydrohomie-hub
+Environment=DJANGO_SETTINGS_MODULE=hydrohomie.settings
+ExecStart=/opt/hydrohomie/venv/bin/python serve.py
+Restart=always
+RestartSec=3
+NoNewPrivileges=true
+ProtectSystem=full
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
