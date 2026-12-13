@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}App accounts - HydroHomie{% endblock %}
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-2 gap-2">
+  <h1 class="h4 mb-0">Resident app accounts</h1>
+  <small class="text-body-secondary">{{ total }} account{{ total|pluralize }}{% if blocked %} &middot; {{ blocked }} blocked{% endif %}</small>
+</div>
+<p class="text-muted small">Residents create these themselves in the phone app. Each has the role <strong>Resident</strong>: it only works in the app, never in this dashboard. One account per phone number. Residents are also in the Residents list and receive SMS alerts if they opted in.</p>
+<form method="get" class="input-group input-group-sm mb-3">
+  <input type="search" name="q" value="{{ q }}" class="form-control" placeholder="Search name, username or phone">
+  <button class="btn btn-outline-secondary" type="submit">Search</button>
+</form>
+<div class="table-responsive">
+  <table class="table table-sm table-striped align-middle bg-white">
+    <thead><tr><th>Name</th><th>Username</th><th>Phone</th><th>Role</th><th>Status</th><th>Joined</th><th>Last active</th><th>SOS</th><th>SMS</th><th></th></tr></thead>
+    <tbody>
+      {% for a in accounts %}
+      <tr{% if not a.is_active %} class="opacity-50"{% endif %}>
+        <td>{{ a.resident.full_name }}</td>
+        <td><code>{{ a.username }}</code></td>
+        <td>{{ a.resident.phone_number }}</td>
+        <td><span class="badge text-bg-info">Resident</span></td>
+        <td>{% if a.is_active %}<span class="badge text-bg-success">Active</span>{% else %}<span class="badge text-bg-danger">Blocked</span>{% endif %}</td>
+        <td>{{ a.created_at|date:"M d, Y" }}</td>
+        <td>{% if a.last_active %}{{ a.last_active|timesince }} ago{% else %}never{% endif %}</td>
+        <td>{{ a.sos_count }}</td>
+        <td>{% if a.resident.receives_sms %}Yes{% else %}No{% endif %}</td>
+        <td class="text-end text-nowrap">
+          <form method="post" action="{% url 'app-account-toggle' a.pk %}" class="d-inline">{% csrf_token %}
+            <button class="btn btn-sm {% if a.is_active %}btn-outline-danger{% else %}btn-outline-success{% endif %}" type="submit">{% if a.is_active %}Block{% else %}Unblock{% endif %}</button>
+          </form>
+          <form method="post" action="{% url 'app-account-signout' a.pk %}" class="d-inline">{% csrf_token %}
+            <button class="btn btn-sm btn-outline-secondary" type="submit">Sign out</button>
+          </form>
+          {% if is_admin %}<a class="btn btn-sm btn-outline-primary" href="{% url 'app-account-password' a.pk %}">New password</a>
+          <a class="btn btn-sm btn-outline-danger" href="{% url 'app-account-erase' a.pk %}">Erase</a>{% endif %}
+        </td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="10" class="text-center text-body-secondary py-4">No resident has signed up in the app yet.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% include "monitor/_pagination.html" %}
+{% endblock %}

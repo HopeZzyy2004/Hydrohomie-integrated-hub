@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Evacuation centers - HydroHomie{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="h4 mb-0">Evacuation centers</h1>
+  <a href="{% url 'center-add' %}" class="btn btn-primary btn-sm">Add center</a>
+</div>
+<p class="text-muted small">These appear in the resident app with how many places are left. Update "Occupied" as people arrive.</p>
+<div class="table-responsive">
+  <table class="table table-sm table-striped align-middle bg-white">
+    <thead><tr><th>Name</th><th>Address</th><th>Occupied</th><th>Status</th><th>Updated</th><th></th></tr></thead>
+    <tbody>
+      {% for c in centers %}
+      <tr>
+        <td>{{ c.name }}</td>
+        <td>{{ c.address|default:"-" }}</td>
+        <td>{{ c.occupied }} / {{ c.capacity }}</td>
+        <td>{% if c.is_open %}<span class="badge text-bg-success">Open</span>{% else %}<span class="badge text-bg-secondary">Closed</span>{% endif %}</td>
+        <td>{{ c.updated_at|timesince }} ago</td>
+        <td class="text-end">
+          <a href="{% url 'center-edit' c.pk %}" class="btn btn-outline-primary btn-sm">Edit</a>
+          <a href="{% url 'center-delete' c.pk %}" class="btn btn-outline-danger btn-sm">Delete</a>
+        </td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="6" class="text-center text-muted py-4">No evacuation centers yet. Add the first one.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}
