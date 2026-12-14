@@ -1,0 +1,77 @@
+{% load static %}<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{{ SITE_NAME }}{% endblock %}</title>
+  <meta name="description" content="{% block description %}{% endblock %}">
+  {% block canonical %}<link rel="canonical" href="{{ CANONICAL_URL }}">{% endblock %}
+  {% block social %}
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="{{ SITE_NAME }}">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:url" content="{{ CANONICAL_URL }}">
+  <meta property="og:title" content="{{ og_title|default:SITE_NAME }}">
+  <meta property="og:description" content="{{ og_description }}">
+  <meta property="og:image" content="{{ OG_IMAGE_URL }}">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="{{ OG_IMAGE_ALT }}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#1479c9">
+  {% endblock %}
+  {% if GOOGLE_SITE_VERIFICATION %}<meta name="google-site-verification" content="{{ GOOGLE_SITE_VERIFICATION }}">{% endif %}
+  <link rel="preload" href="{% static 'fonts/atkinson-next.woff2' %}" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{% static 'css/site.css' %}">
+  {% block head_extra %}{% endblock %}
+  <link rel="icon" href="{% static 'img/favicon.ico' %}" sizes="32x32">
+  <link rel="icon" href="{% static 'img/favicon.svg' %}" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="{% static 'img/apple-touch-icon.png' %}">
+  <link rel="manifest" href="{% static 'img/manifest.json' %}">
+  {% block jsonld %}{% endblock %}
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="{% url 'home' %}"><img src="{% static 'img/logo.svg' %}" alt="" width="32" height="32"> {{ SITE_NAME }}</a>
+      <input type="checkbox" id="menu-toggle" class="menu-toggle">
+      <label class="menu-button" for="menu-toggle"><span class="menu-icon" aria-hidden="true"></span>Menu</label>
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+          {% for p in PRIMARY_NAV %}{% url 'info' slug=p.slug as page_url %}
+          <li><a href="{{ page_url }}"{% if request.path == page_url %} aria-current="page"{% endif %}>{{ p.label }}</a></li>
+          {% endfor %}
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    {% block content %}{% endblock %}
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <p class="footer-brand">{{ SITE_NAME }}</p>
+        <p>Flood monitoring and alerts for Barangay Kauswagan.</p>
+      </div>
+      <nav class="footer-nav" aria-label="Explore">
+        <p class="footer-title">Explore</p>
+        <ul>
+          {% for p in PRIMARY_NAV %}<li><a href="{% url 'info' slug=p.slug %}">{{ p.label }}</a></li>{% endfor %}
+        </ul>
+      </nav>
+      <nav class="footer-nav" aria-label="Help and information">
+        <p class="footer-title">Help and information</p>
+        <ul>
+          {% for p in FOOTER_NAV %}<li><a href="{% url 'info' slug=p.slug %}">{{ p.label }}</a></li>{% endfor %}
+        </ul>
+      </nav>
+    </div>
+    <div class="container footer-bottom">
+      <p>&copy; {{ SITE_NAME }} &middot; <a href="mailto:{{ CONTACT_EMAIL }}">{{ CONTACT_EMAIL }}</a></p>
+    </div>
+  </footer>
+</body>
+</html>

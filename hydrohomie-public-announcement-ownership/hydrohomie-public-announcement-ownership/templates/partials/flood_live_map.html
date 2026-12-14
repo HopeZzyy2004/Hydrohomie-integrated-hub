@@ -1,0 +1,26 @@
+{% load static %}
+<section class="live-map-wrap" aria-labelledby="live-map-title">
+  <h2 id="live-map-title">Live flood map</h2>
+  <p id="live-map-status" class="live-map-status" role="status">Loading the latest readings&hellip;</p>
+  <div id="live-map" data-state-url="/api/app/state" role="region" aria-label="Map of the sensor zones and evacuation centers"></div>
+  <ul class="live-map-legend" aria-label="Map key">
+    <li><span class="swatch swatch-normal"></span> Normal</li>
+    <li><span class="swatch swatch-rising"></span> Water rising</li>
+    <li><span class="swatch swatch-danger"></span> Danger</li>
+    <li><span class="swatch swatch-offline"></span> No recent reading</li>
+    <li><span class="swatch swatch-center"></span> Evacuation center</li>
+  </ul>
+  <h3>Zones right now</h3>
+  <table class="live-map-table">
+    <thead><tr><th scope="col">Zone</th><th scope="col">Status</th><th scope="col">Water level</th><th scope="col">Updated</th></tr></thead>
+    <tbody id="live-map-rows"><tr><td colspan="4">Loading&hellip;</td></tr></tbody>
+  </table>
+  <h3>Evacuation centers</h3>
+  <table class="live-map-table">
+    <thead><tr><th scope="col">Center</th><th scope="col">Open</th><th scope="col">Places taken</th><th scope="col">Phone</th></tr></thead>
+    <tbody id="live-map-centers"><tr><td colspan="4">Loading&hellip;</td></tr></tbody>
+  </table>
+  <noscript><p>This map needs JavaScript. For the latest readings, see the <a href="/water-levels/">water levels page</a>.</p></noscript>
+</section>
+<script src="/app/vendor/leaflet/leaflet.js" defer></script>
+<script src="{% static 'js/flood-map.js' %}" defer></script>

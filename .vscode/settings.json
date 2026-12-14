@@ -1,0 +1,9 @@
+{
+    "python-envs.pythonProjects": [
+        {
+            "path": "Hydrohomie-integrated-hub-updaters/Hydrohomie-integrated-hub-updaters/hydrohomie-hub",
+            "envManager": "ms-python.python:venv",
+            "packageManager": "ms-python.python:pip"
+        }
+    ]
+}

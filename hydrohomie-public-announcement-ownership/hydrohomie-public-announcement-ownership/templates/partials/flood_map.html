@@ -1,0 +1,49 @@
+{% load site_data %}
+{% flood_map as m %}
+<div class="guide">
+  {% include "partials/flood_live_map.html" %}
+  <p class="review-note">Draft. Positions are approximate and will be confirmed by barangay officials.</p>
+  <h2>Monitored zones and evacuation centers</h2>
+  {% if m.zones %}
+  <figure class="zone-map">
+    <svg viewBox="0 0 100 60" role="img" aria-labelledby="zm-title zm-desc">
+      <title id="zm-title">Sketch map of the monitored zones</title>
+      <desc id="zm-desc">A simple sketch, not to scale, showing the river, the numbered monitored zones and the lettered evacuation centers.</desc>
+      <rect class="zm-land" x="0" y="0" width="100" height="60"/>
+      <polyline class="zm-river" points="{{ m.river }}"/>
+      {% for n, z in m.zones %}
+      <circle class="zm-zone" cx="{{ z.x }}" cy="{{ z.y }}" r="4.2"/>
+      <text class="zm-num" x="{{ z.x }}" y="{{ z.y|add:'1.6' }}" font-size="4.6" text-anchor="middle">{{ n }}</text>
+      {% endfor %}
+      {% for letter, c in m.centers %}
+      <rect class="zm-center" x="{{ c.x|add:'-4' }}" y="{{ c.y|add:'-4' }}" width="8" height="8" rx="1.2"/>
+      <text class="zm-num" x="{{ c.x }}" y="{{ c.y|add:'1.6' }}" font-size="4.6" text-anchor="middle">{{ letter }}</text>
+      {% endfor %}
+    </svg>
+    <figcaption>Sketch map, not to scale. The blue line is the river.</figcaption>
+  </figure>
+
+  <h2>Zones</h2>
+  <ol class="zm-legend">
+    {% for n, z in m.zones %}
+    <li><strong>{{ n }}. {{ z.name }}</strong>{% if z.note %} {{ z.note }}{% endif %}</li>
+    {% endfor %}
+  </ol>
+
+  {% if m.centers %}
+  <h2>Evacuation centers</h2>
+  <ul class="zm-legend">
+    {% for letter, c in m.centers %}
+    <li><strong>{{ letter }}. {{ c.name }}</strong>{% if c.note %} {{ c.note }}{% endif %}</li>
+    {% endfor %}
+  </ul>
+  {% endif %}
+  {% else %}
+  <p class="tbc">The sketch map will appear here once the barangay confirms the zone positions.</p>
+  {% endif %}
+
+  <h2>Official hazard maps</h2>
+  <p>These maps show how likely an area is to flood in general, not today's water level. See
+    <a href="https://hazardhunter.georisk.gov.ph/map" rel="noopener">the HazardHunterPH hazard map</a>
+    and <a href="https://www.pagasa.dost.gov.ph/products-and-services/flood-hazard-maps" rel="noopener">the PAGASA flood hazard maps</a>.</p>
+</div>

@@ -1,0 +1,15 @@
+.live-map-wrap { margin: 1.5rem 0; }
+#live-map { height: 26rem; max-height: 70vh; border: 1px solid #c5d3e0; border-radius: .75rem; }
+.live-map-status { margin: .5rem 0 .75rem; font-weight: 600; }
+.live-map-legend { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; list-style: none; padding: 0; margin: .75rem 0 1.25rem; }
+.live-map-legend li { display: flex; align-items: center; gap: .4rem; }
+.live-map-legend .swatch { display: inline-block; width: .9rem; height: .9rem; border-radius: 50%; }
+.swatch-normal { background: #1f7a4d; }
+.swatch-rising { background: #b45f06; }
+.swatch-danger { background: #b91c1c; }
+.swatch-offline { background: #5f6b7a; }
+.live-map-legend .swatch-center { border-radius: .15rem; background: #1d4ed8; }
+.live-center-icon { background: #1d4ed8; border: 2px solid #ffffff; border-radius: .2rem; box-shadow: 0 0 0 1px #1d4ed8; }
+.live-map-table { width: 100%; border-collapse: collapse; margin: .5rem 0 1.25rem; }
+.live-map-table th, .live-map-table td { text-align: left; padding: .5rem .6rem; border-bottom: 1px solid #dbe4ee; }
+@media (max-width: 40rem) { #live-map { height: 20rem; } }

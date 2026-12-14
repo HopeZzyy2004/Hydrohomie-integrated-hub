@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Evacuation centers - HydroHomie{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="h4 mb-0">Evacuation centers</h1>
+  <a href="{% url 'center-add' %}" class="btn btn-primary btn-sm">Add center</a>
+</div>
+<p class="text-body-secondary small">
+  Centers marked "Show publicly" are sent to the public website and the phone app with their position,
+  how many people are inside and whether they are open. Update the number of people during an evacuation.
+</p>
+<div class="table-responsive">
+  <table class="table table-sm table-striped align-middle bg-white">
+    <thead>
+      <tr><th>Name</th><th>Position</th><th>People inside</th><th>Open</th><th>Shown publicly</th><th></th></tr>
+    </thead>
+    <tbody>
+      {% for c in centers %}
+      <tr>
+        <td>{{ c.name }}{% if c.address %} <span class="text-body-secondary">{{ c.address }}</span>{% endif %}</td>
+        <td>{{ c.latitude }}, {{ c.longitude }}</td>
+        <td>{{ c.occupied }} of {{ c.capacity }}</td>
+        <td>{% if c.is_open %}<span class="badge text-bg-success">Open</span>{% else %}<span class="badge text-bg-secondary">Closed</span>{% endif %}</td>
+        <td>{% if c.is_public %}Yes{% else %}No{% endif %}</td>
+        <td class="text-end">
+          <a href="{% url 'center-edit' c.pk %}" class="btn btn-outline-primary btn-sm">Edit</a>
+          <a href="{% url 'center-delete' c.pk %}" class="btn btn-outline-danger btn-sm">Delete</a>
+        </td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="6" class="text-center text-body-secondary">No evacuation centers yet.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

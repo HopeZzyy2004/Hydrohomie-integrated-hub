@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}Resident messages - HydroHomie{% endblock %}
+{% block content %}
+<h1 class="h4 mb-3">Resident messages</h1>
+<p class="text-muted small">Replies are sent to the resident's signed-in app. Messages are encrypted at rest; do not request passwords or other sensitive login details.</p>
+<div class="row g-3">
+  <div class="col-12 col-lg-4">
+    <div class="list-group">
+      {% for conversation in conversations %}
+      <a class="list-group-item list-group-item-action {% if selected.pk == conversation.pk %}active{% endif %}"
+         href="{% url 'resident-messages' %}?conversation={{ conversation.pk }}">
+        <div class="d-flex justify-content-between gap-2">
+          <strong>{{ conversation.account.resident.full_name }}</strong>
+          {% if conversation.unread_count %}<span class="badge text-bg-danger">{{ conversation.unread_count }}</span>{% endif %}
+        </div>
+        <small>{{ conversation.latest_message.body|truncatechars:90 }}</small>
+        <div><small>{{ conversation.updated_at|date:"M d, Y H:i" }}</small></div>
+      </a>
+      {% empty %}
+      <div class="list-group-item text-muted">No resident messages yet.</div>
+      {% endfor %}
+    </div>
+  </div>
+  <div class="col-12 col-lg-8">
+    {% if selected %}
+    <section class="card">
+      <div class="card-header">
+        <strong>{{ selected.account.resident.full_name }}</strong>
+        <span class="text-muted small">{{ selected.account.username }} · {{ selected.account.resident.phone_number }}</span>
+      </div>
+      <div class="card-body">
+        <div class="d-flex flex-column gap-2 mb-3" aria-live="polite">
+          {% for item in thread %}
+          <div class="p-2 rounded {% if item.sender == 'staff' %}bg-primary text-white ms-auto{% else %}bg-light me-auto{% endif %}" style="max-width:85%">
+            <div class="small fw-semibold">{% if item.sender == 'staff' %}{{ item.staff_user.username|default:"Staff" }}{% else %}Resident{% endif %}</div>
+            <div style="white-space:pre-wrap;overflow-wrap:anywhere">{{ item.body }}</div>
+            <time class="small opacity-75" datetime="{{ item.created_at|date:'c' }}">{{ item.created_at|date:"M d, Y H:i" }}</time>
+          </div>
+          {% empty %}
+          <p class="text-muted mb-0">No messages in this conversation.</p>
+          {% endfor %}
+        </div>
+        <form method="post">
+          {% csrf_token %}
+          <input type="hidden" name="conversation" value="{{ selected.pk }}">
+          {{ form.as_p }}
+          <button class="btn btn-primary" type="submit">Send reply</button>
+        </form>
+      </div>
+    </section>
+    {% else %}
+    <div class="alert alert-info mb-0">Choose a conversation to view and reply.</div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

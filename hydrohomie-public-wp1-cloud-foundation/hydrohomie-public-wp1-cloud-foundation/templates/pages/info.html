@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}{{ page.title }} | {{ SITE_NAME }}{% endblock %}
+{% block description %}{{ page.description }}{% endblock %}
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <h1>{{ page.h1 }}</h1>
+    <p class="lead">{{ page.intro }}</p>
+  </div>
+</section>
+<div class="container section">
+  <div class="prose-card">
+    {% if page.slug == "contact" %}
+    <p>Email us at <a href="mailto:{{ CONTACT_EMAIL }}">{{ CONTACT_EMAIL }}</a>.</p>
+    {% elif page.slug == "water-levels" %}
+    {% include "partials/live_zones.html" %}
+    {% elif page.slug == "alerts-events" %}
+    {% include "partials/live_alerts.html" %}
+    {% elif page.slug == "announcements" %}
+    {% include "partials/live_announcements.html" %}
+    {% elif page.slug == "safety-guide" %}
+    {% include "partials/safety_guide.html" %}
+    {% elif page.slug == "emergency-hotlines" %}
+    {% include "partials/hotlines.html" %}
+    {% elif page.slug == "evacuation-centers" %}
+    {% include "partials/evacuation_centers.html" %}
+    {% elif page.slug == "faq" %}
+    {% include "partials/faq.html" %}
+    {% elif page.slug == "about" %}
+    {% include "partials/about.html" %}
+    {% elif page.slug == "privacy" %}
+    {% include "partials/privacy.html" %}
+    {% elif page.slug == "reports" %}
+    {% include "partials/reports.html" %}
+    {% else %}
+    <p class="placeholder"><span class="pill">Coming soon</span> {{ page.placeholder }}</p>
+    {% endif %}
+  </div>
+  {% if related %}
+  <h2 class="related-title">Related pages</h2>
+  <ul class="related">
+    {% for r in related %}
+    <li><a href="{% url 'info' slug=r.slug %}">{{ r.h1 }}</a>: {{ r.intro }}</li>
+    {% endfor %}
+  </ul>
+  {% endif %}
+</div>
+{% if page.slug == "water-levels" or page.slug == "alerts-events" or page.slug == "announcements" %}
+<script src="{% static 'js/live-refresh.js' %}" defer></script>
+{% endif %}
+{% endblock %}

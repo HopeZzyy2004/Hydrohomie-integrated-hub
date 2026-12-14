@@ -1,0 +1,16 @@
+# Public front door for the resident app. Copy, edit the host name and certificate, and run on
+# the machine phones can reach. Only the app and its API are forwarded; everything else is 404.
+# Replace 127.0.0.1:8000 with the hub's address if Caddy runs on another machine.
+
+app.example.org {
+    header X-Robots-Tag "noindex, nofollow"
+
+    @resident_app path /app /app/* /api/app/*
+    handle @resident_app {
+        reverse_proxy 127.0.0.1:8000
+    }
+
+    handle {
+        respond "Not found" 404
+    }
+}

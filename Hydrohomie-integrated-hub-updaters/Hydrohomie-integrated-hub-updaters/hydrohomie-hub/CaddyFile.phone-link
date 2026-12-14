@@ -1,0 +1,15 @@
+127.0.0.1:8444 {
+    header X-Robots-Tag "noindex, nofollow"
+
+    @resident_app path /app /app/* /api/app/*
+    handle @resident_app {
+        reverse_proxy 127.0.0.1:8000 {
+            header_up Host 127.0.0.1
+            header_up X-HH-Client-IP {http.request.header.CF-Connecting-IP}
+        }
+    }
+
+    handle {
+        respond "Not found" 404
+    }
+}

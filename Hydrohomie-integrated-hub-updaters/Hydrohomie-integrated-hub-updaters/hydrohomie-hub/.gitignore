@@ -1,0 +1,19 @@
+.venv/
+.env
+db.sqlite3
+__pycache__/
+*.pyc
+staticfiles/
+db.sqlite3*
+certs/
+*.pem
+logs/
+dist/
+build/
+firmware/**/secret.h
+firmware/**/node_id.h
+backups/
+*.sqlite3
+
+# Embedded browser profile (cookies, caches): never commit
+webview/

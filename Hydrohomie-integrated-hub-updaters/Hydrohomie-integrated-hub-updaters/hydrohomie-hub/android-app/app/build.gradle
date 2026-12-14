@@ -1,0 +1,17 @@
+plugins {
+    id "com.android.application"
+}
+
+android {
+    namespace "ph.org.hydrohomie.resident"
+    compileSdk 35
+    buildToolsVersion "35.0.0"
+
+    defaultConfig {
+        applicationId "ph.org.hydrohomie.resident"
+        minSdk 23
+        targetSdk 35
+        versionCode 6
+        versionName "1.5"
+    }
+}

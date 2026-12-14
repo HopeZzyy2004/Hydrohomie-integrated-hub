@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Users - HydroHomie{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="h4 mb-0">Users</h1>
+  <a class="btn btn-primary btn-sm" href="{% url 'user-add' %}">Add user</a>
+</div>
+<p class="text-muted small">Viewer: monitoring dashboard only. Operator: also residents, announcements, thresholds, SMS log and the public site. Admin: everything, including nodes, users and settings.</p>
+<div class="table-responsive">
+  <table class="table table-sm table-striped align-middle bg-white">
+    <thead><tr><th>Username</th><th>Role</th><th>Status</th><th>Last sign-in</th><th></th></tr></thead>
+    <tbody>
+      {% for u in users %}
+      <tr>
+        <td>{{ u.username }}{% if u.is_superuser %} <span class="text-muted small">(setup account)</span>{% endif %}</td>
+        <td><span class="badge text-bg-{% if u.role == 'Admin' %}danger{% elif u.role == 'Operator' %}primary{% else %}secondary{% endif %}">{{ u.role }}</span></td>
+        <td>{% if u.is_active %}<span class="badge text-bg-success">Active</span>{% else %}<span class="badge text-bg-secondary">Inactive</span>{% endif %}</td>
+        <td>{% if u.last_login %}{{ u.last_login|timesince }} ago{% else %}never{% endif %}</td>
+        <td class="text-end">{% if not u.is_superuser %}<a class="btn btn-outline-primary btn-sm" href="{% url 'user-edit' u.pk %}">Edit</a>{% endif %}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}
